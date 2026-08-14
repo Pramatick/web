@@ -1,0 +1,2269 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Jaime | Productor Multimedia</title>
+
+
+
+    <link href="/flexboxgrid.min.css"
+        rel="stylesheet">
+
+</head>
+<style>
+    
+
+:root {
+
+    --orange: #00008C;
+    --cyan: #f1f3f3;
+
+    --black: #000000;
+    --white: #FFFFFF;
+
+    --gray: #A0A0A0;
+    --dark-gray: #111111;
+    --border: #2b2b2b;
+
+}
+
+
+/* =========================================================
+   RESET GENERAL
+========================================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+
+    background: var(--black);
+
+    color: var(--white);
+
+    font-family:
+        "Montserrat",
+        Arial,
+        sans-serif;
+
+    overflow-x: hidden;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button {
+    font-family: inherit;
+}
+
+
+/* =========================================================
+   SIDEBAR
+========================================================= */
+
+.sidebar {
+
+    position: fixed;
+
+    left: 0;
+    top: 0;
+
+    width: 12vw;
+
+    min-width: 150px;
+
+    height: 100vh;
+
+    background: var(--orange);
+
+    display: flex;
+
+    flex-direction: column;
+
+    justify-content: space-between;
+
+    padding: 45px 30px;
+
+    z-index: 1000;
+}
+
+
+/* LOGO LATERAL */
+
+.side-logo {
+
+    font-family:
+        Georgia,
+        serif;
+
+    font-size: 130px;
+
+    font-weight: bold;
+
+    color: var(--black);
+
+    line-height: 1;
+}
+
+
+/* LINEA */
+
+.side-line {
+
+    width: 80px;
+
+    height: 3px;
+
+    background: var(--cyan);
+
+    margin-top: -30px;
+}
+
+
+/* TEXTO */
+
+.side-text {
+
+    color: var(--black);
+
+    font-size: 13px;
+
+    font-weight: 700;
+
+    line-height: 1.5;
+
+    letter-spacing: 1px;
+}
+
+
+/* =========================================================
+   MAIN
+========================================================= */
+
+.main {
+
+    margin-left: 12vw;
+
+    min-height: 100vh;
+}
+
+
+/* =========================================================
+   NAVBAR
+========================================================= */
+
+.navbar {
+
+    height: 90px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    padding: 0 45px;
+
+    border-bottom: 1px solid var(--border);
+
+    position: sticky;
+
+    top: 0;
+
+    background: rgba(0, 0, 0, 0.94);
+
+    backdrop-filter: blur(10px);
+
+    z-index: 900;
+}
+
+
+/* LOGO */
+
+.logo {
+
+    color: var(--orange);
+
+    font-size: 27px;
+
+    font-weight: 800;
+
+    letter-spacing: -1px;
+}
+
+.logo span {
+
+    font-family:
+        Georgia,
+        serif;
+
+    font-size: 40px;
+
+    margin-right: 7px;
+
+    color: var(--orange);
+}
+
+
+/* MENU */
+
+.nav-menu {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 55px;
+}
+
+.nav-menu a {
+
+    font-size: 13px;
+
+    font-weight: 600;
+
+    transition: 0.3s;
+
+    position: relative;
+}
+
+.nav-menu a:hover {
+
+    color: var(--orange);
+}
+
+.nav-menu a.active {
+
+    color: var(--orange);
+}
+
+
+/* LINEA DEBAJO DEL MENU */
+
+.nav-menu a::after {
+
+    content: "";
+
+    position: absolute;
+
+    left: 0;
+
+    bottom: -8px;
+
+    width: 0;
+
+    height: 2px;
+
+    background: var(--cyan);
+
+    transition: 0.3s;
+}
+
+.nav-menu a:hover::after,
+.nav-menu a.active::after {
+
+    width: 100%;
+}
+
+
+/* BOTON MENU */
+
+.menu-button {
+
+    width: 52px;
+
+    height: 52px;
+
+    border: none;
+
+    border-radius: 50%;
+
+    background: var(--orange);
+
+    color: var(--black);
+
+    font-size: 25px;
+
+    cursor: pointer;
+
+    transition: 0.3s;
+}
+
+.menu-button:hover {
+
+    background: var(--cyan);
+
+    transform: rotate(90deg);
+}
+
+
+/* =========================================================
+   HERO
+========================================================= */
+
+.hero {
+
+    padding: 45px 55px 70px;
+
+    border-bottom: 1px solid var(--border);
+}
+
+
+/* NUMERO */
+
+.number,
+.section-number {
+
+    color: var(--orange);
+
+    font-size: 23px;
+
+    font-weight: 700;
+
+    letter-spacing: 1px;
+}
+
+
+/* CONTENIDO HERO */
+
+.hero-content {
+
+    display: grid;
+
+    grid-template-columns: 1.5fr 1fr;
+
+    align-items: center;
+
+    gap: 60px;
+
+    margin-top: 20px;
+}
+
+
+/* TITULO */
+
+.hero h1 {
+
+    font-family:
+        "Anton",
+        Impact,
+        sans-serif;
+
+    font-size:
+        clamp(
+            100px,
+            11vw,
+            180px
+        );
+
+    line-height: 0.82;
+
+    letter-spacing: -5px;
+
+    margin: 0;
+}
+
+.hero h1 span {
+
+    color: var(--orange);
+}
+
+
+/* LINEA */
+
+.title-line {
+
+    width: 70px;
+
+    height: 4px;
+
+    background: var(--orange);
+
+    margin: 35px 0 20px;
+}
+
+
+/* TEXTO */
+
+.hero p {
+
+    color: var(--gray);
+
+    max-width: 500px;
+
+    font-size: 15px;
+
+    line-height: 1.7;
+}
+
+
+/* =========================================================
+   HERO BRAND
+========================================================= */
+
+.hero-brand {
+
+    min-height: 300px;
+
+    border: 1px solid var(--border);
+
+    display: flex;
+
+    flex-direction: column;
+
+    justify-content: center;
+
+    align-items: center;
+
+    position: relative;
+
+    overflow: hidden;
+}
+
+
+/* DECORACION */
+
+.hero-brand::before {
+
+    content: "";
+
+    position: absolute;
+
+    width: 180px;
+
+    height: 180px;
+
+    border: 2px solid var(--cyan);
+
+    border-radius: 50%;
+
+    opacity: 0.5;
+}
+
+
+/* SIMBOLO */
+
+.brand-symbol {
+
+    font-family:
+        Georgia,
+        serif;
+
+    font-size: 130px;
+
+    line-height: 1;
+
+    color: var(--orange);
+
+    position: relative;
+
+    z-index: 2;
+}
+
+
+/* NOMBRE */
+
+.hero-brand strong {
+
+    color: var(--white);
+
+    font-size: 20px;
+
+    letter-spacing: 5px;
+
+    position: relative;
+
+    z-index: 2;
+}
+
+
+/* PROFESION */
+
+.hero-brand small {
+
+    color: var(--cyan);
+
+    font-size: 9px;
+
+    font-weight: 700;
+
+    letter-spacing: 2px;
+
+    margin-top: 10px;
+
+    position: relative;
+
+    z-index: 2;
+}
+
+
+/* =========================================================
+   FILTROS
+========================================================= */
+
+.filters {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    padding: 25px 45px;
+
+    border-bottom: 1px solid var(--border);
+
+    overflow-x: auto;
+}
+
+
+/* BOTON FILTRO */
+
+.filter {
+
+    position: relative;
+
+    background: none;
+
+    border: none;
+
+    color: #dddddd;
+
+    font-family: inherit;
+
+    font-size: 13px;
+
+    font-weight: 600;
+
+    cursor: pointer;
+
+    padding: 12px 20px;
+
+    transition: 0.3s;
+
+    white-space: nowrap;
+}
+
+
+/* SEPARADORES */
+
+.filter::after {
+
+    content: "";
+
+    position: absolute;
+
+    right: -35px;
+
+    top: 50%;
+
+    width: 1px;
+
+    height: 20px;
+
+    background: #444;
+
+    transform: translateY(-50%);
+}
+
+.filter:last-child::after {
+
+    display: none;
+}
+
+
+/* HOVER */
+
+.filter:hover {
+
+    color: var(--orange);
+}
+
+
+/* ACTIVO */
+
+.filter.active {
+
+    color: var(--orange);
+
+    border: 2px solid var(--orange);
+}
+
+
+/* =========================================================
+   PORTAFOLIO
+========================================================= */
+
+.portfolio {
+
+    padding: 40px 35px 80px;
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, 1fr);
+
+    gap: 18px;
+}
+
+
+/* =========================================================
+   PROYECTO
+========================================================= */
+
+.project {
+
+    border: 1px solid #333;
+
+    background: #080808;
+
+    overflow: hidden;
+
+    transition: 0.4s;
+
+    cursor: pointer;
+}
+
+
+/* HOVER */
+
+.project:hover {
+
+    border-color: var(--orange);
+
+    transform:
+        translateY(-7px);
+}
+
+
+/* =========================================================
+   IMAGEN PROYECTO
+========================================================= */
+
+.project-image {
+
+    position: relative;
+
+    width: 100%;
+
+    aspect-ratio: 16 / 9;
+
+    overflow: hidden;
+
+    background: #111;
+}
+
+
+/* IMAGEN */
+
+.project-image img {
+
+    width: 100%;
+
+    height: 100%;
+
+    object-fit: cover;
+
+    transition: 0.5s;
+}
+
+
+/* ZOOM */
+
+.project:hover img {
+
+    transform: scale(1.06);
+}
+
+
+/* =========================================================
+   FLECHA
+========================================================= */
+
+.arrow {
+
+    position: absolute;
+
+    right: 15px;
+
+    top: 15px;
+
+    width: 42px;
+
+    height: 42px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    background: var(--orange);
+
+    color: var(--black);
+
+    font-size: 25px;
+
+    font-weight: bold;
+
+    transition: 0.3s;
+}
+
+.project:hover .arrow {
+
+    background: var(--cyan);
+
+    transform:
+        rotate(45deg);
+}
+
+
+/* =========================================================
+   INFORMACION PROYECTO
+========================================================= */
+
+.project-info {
+
+    min-height: 125px;
+
+    padding: 18px;
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: flex-end;
+
+    gap: 15px;
+}
+
+
+/* NUMERO */
+
+.project-number {
+
+    display: block;
+
+    color: var(--orange);
+
+    font-size: 22px;
+
+    font-weight: 700;
+
+    margin-bottom: 7px;
+}
+
+
+/* TITULO */
+
+.project-info strong {
+
+    display: block;
+
+    font-size: 13px;
+
+    letter-spacing: 0.5px;
+}
+
+
+/* DESCRIPCION */
+
+.project-info p {
+
+    color: #777;
+
+    margin-top: 8px;
+
+    font-size: 11px;
+
+    line-height: 1.5;
+}
+
+
+/* LINK */
+
+.project-info a {
+
+    color: var(--cyan);
+
+    font-size: 10px;
+
+    font-weight: 700;
+
+    white-space: nowrap;
+
+    transition: 0.3s;
+}
+
+.project-info a:hover {
+
+    color: var(--orange);
+}
+
+
+/* =========================================================
+   SOBRE MI / PROCESO
+========================================================= */
+
+.process {
+
+    padding: 100px 55px;
+
+    border-top: 1px solid var(--border);
+}
+
+
+/* TITULOS GRANDES */
+
+.process h2,
+.contact h2 {
+
+    font-family:
+        "Anton",
+        Impact,
+        sans-serif;
+
+    font-size:
+        clamp(
+            70px,
+            9vw,
+            130px
+        );
+
+    line-height: 0.9;
+
+    letter-spacing: -3px;
+
+    margin: 25px 0 60px;
+}
+
+
+/* COLOR */
+
+.process h2 span,
+.contact h2 span {
+
+    color: var(--orange);
+}
+
+
+/* =========================================================
+   TEXTO SOBRE MI
+========================================================= */
+
+.about-text {
+
+    max-width: 850px;
+
+    display: grid;
+
+    grid-template-columns:
+        1fr 1fr;
+
+    gap: 40px;
+
+    margin-bottom: 70px;
+}
+
+.about-text p {
+
+    color: #888;
+
+    font-size: 16px;
+
+    line-height: 1.8;
+}
+
+.about-text strong {
+
+    color: var(--white);
+}
+
+
+/* =========================================================
+   GRID PROCESO
+========================================================= */
+
+.process-grid {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(4, 1fr);
+
+    gap: 30px;
+}
+
+
+/* COLUMNA */
+
+.process-grid > div {
+
+    border-top: 2px solid #333;
+
+    padding-top: 20px;
+
+    transition: 0.3s;
+}
+
+
+/* HOVER */
+
+.process-grid > div:hover {
+
+    border-color: var(--orange);
+}
+
+
+/* NUMERO */
+
+.process-grid span {
+
+    color: var(--orange);
+
+    font-size: 20px;
+
+    font-weight: 700;
+}
+
+
+/* TITULO */
+
+.process-grid h3 {
+
+    margin: 20px 0 10px;
+
+    font-size: 22px;
+
+    letter-spacing: -0.5px;
+}
+
+
+/* TEXTO */
+
+.process-grid p {
+
+    color: #777;
+
+    font-size: 13px;
+
+    line-height: 1.6;
+}
+
+
+/* =========================================================
+   CONTACTO
+========================================================= */
+
+.contact {
+
+    min-height: 500px;
+
+    padding: 80px 55px;
+
+    background: #00008C;
+
+    color: var(--black);
+
+    display: flex;
+
+    align-items: flex-end;
+
+    justify-content: space-between;
+
+    gap: 50px;
+}
+
+
+/* NUMERO CONTACTO */
+
+.contact .section-number {
+
+    color: var(--black);
+}
+
+
+/* TITULO */
+
+.contact h2 {
+
+    margin-bottom: 0;
+}
+
+
+/* ULTIMA PALABRA */
+
+.contact h2 span {
+
+    color: var(--black);
+}
+
+
+/* =========================================================
+   BOTON CONTACTO
+========================================================= */
+
+.contact-button {
+
+    background: var(--black);
+
+    color: var(--orange);
+
+    padding: 20px 30px;
+
+    font-weight: 800;
+
+    display: flex;
+
+    gap: 50px;
+
+    align-items: center;
+
+    transition: 0.3s;
+
+    min-width: 230px;
+
+    justify-content: space-between;
+}
+
+
+/* HOVER */
+
+.contact-button:hover {
+
+    background: var(--cyan);
+
+    color: var(--black);
+
+    transform:
+        translateY(-5px);
+}
+
+
+/* FLECHA */
+
+.contact-button span:last-child {
+
+    font-size: 25px;
+}
+
+
+/* =========================================================
+   FOOTER
+========================================================= */
+
+footer {
+
+    min-height: 120px;
+
+    padding: 30px 45px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 30px;
+
+    border-top: 1px solid var(--border);
+}
+
+
+/* LOGO FOOTER */
+
+.footer-logo {
+
+    color: var(--orange);
+
+    font-weight: 800;
+
+    font-size: 20px;
+}
+
+.footer-logo span {
+
+    font-family:
+        Georgia,
+        serif;
+
+    font-size: 30px;
+
+    margin-right: 5px;
+}
+
+
+/* REDES */
+
+.socials {
+
+    display: flex;
+
+    gap: 35px;
+
+    flex-wrap: wrap;
+}
+
+.socials a {
+
+    font-size: 10px;
+
+    font-weight: 600;
+
+    transition: 0.3s;
+}
+
+.socials a:hover {
+
+    color: var(--orange);
+}
+
+
+/* COPYRIGHT */
+
+footer p {
+
+    color: #666;
+
+    font-size: 10px;
+}
+
+
+/* =========================================================
+   EFECTO CYAN DECORATIVO
+========================================================= */
+
+.hero::after {
+
+    content: "";
+
+    display: block;
+
+    width: 100%;
+
+    height: 2px;
+
+    background:
+        linear-gradient(
+            90deg,
+            var(--orange),
+            var(--cyan),
+            transparent
+        );
+
+    margin-top: 60px;
+}
+
+
+/* =========================================================
+   RESPONSIVE - TABLET
+========================================================= */
+
+@media (max-width: 1100px) {
+
+    .nav-menu {
+
+        gap: 20px;
+    }
+
+
+    .portfolio {
+
+        grid-template-columns:
+            repeat(2, 1fr);
+    }
+
+
+    .process-grid {
+
+        grid-template-columns:
+            repeat(2, 1fr);
+    }
+
+
+    .hero-content {
+
+        grid-template-columns:
+            1fr;
+    }
+
+
+    .hero-brand {
+
+        min-height: 250px;
+    }
+
+}
+
+
+/* =========================================================
+   RESPONSIVE - MOVIL
+========================================================= */
+
+@media (max-width: 768px) {
+
+
+    /* SIDEBAR */
+
+    .sidebar {
+
+        display: none;
+    }
+
+
+    /* MAIN */
+
+    .main {
+
+        margin-left: 0;
+    }
+
+
+    /* NAVBAR */
+
+    .navbar {
+
+        height: 75px;
+
+        padding:
+            0 20px;
+    }
+
+
+    .logo {
+
+        font-size: 22px;
+    }
+
+
+    .logo span {
+
+        font-size: 32px;
+    }
+
+
+    /* MENU */
+
+    .nav-menu {
+
+        display: none;
+
+        position: absolute;
+
+        top: 75px;
+
+        left: 0;
+
+        width: 100%;
+
+        background: var(--black);
+
+        border-bottom:
+            1px solid var(--border);
+
+        flex-direction: column;
+
+        gap: 0;
+
+        padding: 20px;
+    }
+
+
+    .nav-menu.mobile-active {
+
+        display: flex;
+    }
+
+
+    .nav-menu a {
+
+        width: 100%;
+
+        padding: 18px 10px;
+
+        border-bottom:
+            1px solid #222;
+    }
+
+
+    .nav-menu a::after {
+
+        display: none;
+    }
+
+
+    /* HERO */
+
+    .hero {
+
+        padding:
+            40px 25px 60px;
+    }
+
+
+    .hero-content {
+
+        gap: 50px;
+    }
+
+
+    .hero h1 {
+
+        font-size: 80px;
+
+        letter-spacing:
+            -3px;
+    }
+
+
+    .hero p {
+
+        font-size: 14px;
+    }
+
+
+    /* BRAND */
+
+    .hero-brand {
+
+        min-height: 260px;
+    }
+
+
+    .brand-symbol {
+
+        font-size: 100px;
+    }
+
+
+    /* FILTROS */
+
+    .filters {
+
+        overflow-x: auto;
+
+        justify-content:
+            flex-start;
+
+        gap: 20px;
+
+        padding: 20px;
+    }
+
+
+    .filter {
+
+        white-space: nowrap;
+    }
+
+
+    /* PORTAFOLIO */
+
+    .portfolio {
+
+        grid-template-columns: 1fr;
+
+        padding:
+            25px 20px 60px;
+    }
+
+
+    /* SOBRE MI */
+
+    .process {
+
+        padding:
+            70px 25px;
+    }
+
+
+    .process h2,
+    .contact h2 {
+
+        font-size: 80px;
+
+        letter-spacing:
+            -2px;
+    }
+
+
+    /* ABOUT */
+
+    .about-text {
+
+        grid-template-columns: 1fr;
+
+        gap: 20px;
+
+        margin-bottom: 50px;
+    }
+
+
+    /* PROCESO */
+
+    .process-grid {
+
+        grid-template-columns: 1fr;
+
+        gap: 40px;
+    }
+
+
+    /* CONTACTO */
+
+    .contact {
+
+        padding:
+            60px 25px;
+
+        min-height:
+            500px;
+
+        flex-direction:
+            column;
+
+        align-items:
+            flex-start;
+
+        justify-content:
+            flex-end;
+    }
+
+
+    /* BOTON */
+
+    .contact-button {
+
+        width: 100%;
+
+        max-width:
+            350px;
+    }
+
+
+    /* FOOTER */
+
+    footer {
+
+        flex-direction:
+            column;
+
+        gap: 25px;
+
+        align-items:
+            flex-start;
+
+        padding:
+            35px 25px;
+    }
+
+
+    .socials {
+
+        gap: 20px;
+    }
+
+}
+
+
+/* =========================================================
+   MOVILES PEQUEÑOS
+========================================================= */
+
+@media (max-width: 450px) {
+
+    .hero h1 {
+
+        font-size: 65px;
+    }
+
+
+    .process h2,
+    .contact h2 {
+
+        font-size: 62px;
+    }
+
+
+    .project-info {
+
+        flex-direction:
+            column;
+
+        align-items:
+            flex-start;
+    }
+
+
+    .contact-button {
+
+        min-width:
+            100%;
+    }
+
+}
+</style>
+
+<body>
+
+
+    <!-- =====================================
+         BARRA LATERAL
+    ====================================== -->
+
+    <aside class="sidebar">
+
+        <div class="side-logo">
+            <img src="logo/j.png" alt="logo" width="100%">
+        </div>
+
+        <div class="side-line"></div>
+
+        <div class="side-text">
+
+            PRODUCTOR<br>
+            MULTIMEDIA<br><br>
+
+            MARKETING<br>
+            DIGITAL
+
+        </div>
+
+    </aside>
+
+
+
+    <!-- =====================================
+         CONTENIDO PRINCIPAL
+    ====================================== -->
+
+    <main class="main">
+
+
+        <!-- =====================================
+             NAVBAR
+        ====================================== -->
+
+        <header class="navbar">
+
+            <a href="#inicio" class="logo">
+
+                <img src="logo/jaime3.png" alt="logo" width="250px" height="auto">
+
+            </a>
+
+
+            <nav class="nav-menu">
+
+                <a href="#inicio" class="active">
+                    INICIO
+                </a>
+
+                <a href="#sobre-mi">
+                    SOBRE MÍ
+                </a>
+
+                <a href="#portafolio">
+                    PORTAFOLIO
+                </a>
+
+                <a href="#contacto">
+                    CONTACTO
+                </a>
+
+            </nav>
+
+
+            <button class="menu-button" id="menuButton">
+                ☰
+            </button>
+
+        </header>
+
+
+
+        <!-- =====================================
+             HERO
+        ====================================== -->
+
+        <section class="hero" id="inicio">
+
+            <div class="number">
+                01 /
+            </div>
+
+
+            <div class="hero-content">
+
+                <div>
+
+                    <h1>
+                        PORTA<br>
+                        <span>FOLIO.</span>
+                    </h1>
+
+                    <div class="title-line"></div>
+
+                    <p>
+
+                        Una selección de proyectos donde
+                        creatividad, diseño, producción
+                        multimedia y marketing digital
+                        se encuentran.
+
+                    </p>
+
+                </div>
+
+
+                <div class="hero-brand">
+
+                    <div class="brand-symbol">
+                        <img src="logo/yo.jpeg" alt="logo" width="100%">
+                    </div>
+
+                    <strong>
+                        JAIME
+                    </strong>
+
+                    <small>
+                        PRODUCTOR MULTIMEDIA
+                    </small>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =====================================
+             FILTROS
+        ====================================== -->
+
+        <section id="portafolio">
+
+            <div class="filters">
+
+                <button class="filter active" data-filter="all">
+                    TODOS
+                </button>
+
+                <button class="filter" data-filter="diseno">
+                    DISEÑO
+                </button>
+
+                <button class="filter" data-filter="ilustracion">
+                    ILUSTRACIÓN
+                </button>
+
+                <button class="filter" data-filter="foto">
+                    FOTO
+                </button>
+
+                <button class="filter" data-filter="video">
+                    VIDEO
+                </button>
+
+                <button class="filter" data-filter="web">
+                    WEB
+                </button>
+
+            </div>
+
+
+
+            <!-- =====================================
+                 PROYECTOS
+            ====================================== -->
+
+            <div class="portfolio">
+
+
+                <!-- PROYECTO 01 -->
+
+                <article class="project" data-category="diseno">
+
+                    <div class="project-image">
+
+                        <img src=""
+                            alt="Proyecto de diseño">
+
+                        <span class="arrow">
+                            ↗
+                        </span>
+
+                    </div>
+
+
+                    <div class="project-info">
+
+                        <div>
+
+                            <span class="project-number">
+                                01
+                            </span>
+
+                            <strong>
+                                IDENTIDAD VISUAL
+                            </strong>
+
+                            <p>
+                                Desarrollo de identidad y
+                                comunicación visual.
+                            </p>
+
+                        </div>
+
+                        <a href="#">
+                            VER →
+                        </a>
+
+                    </div>
+
+                </article>
+
+
+
+                <!-- PROYECTO 02 -->
+
+                <article class="project" data-category="ilustracion">
+
+                    <div class="project-image">
+
+                        <img src=""
+                            alt="Proyecto de ilustración">
+
+                        <span class="arrow">
+                            ↗
+                        </span>
+
+                    </div>
+
+
+                    <div class="project-info">
+
+                        <div>
+
+                            <span class="project-number">
+                                02
+                            </span>
+
+                            <strong>
+                                ILUSTRACIÓN
+                            </strong>
+
+                            <p>
+                                Creación de personajes y
+                                piezas gráficas.
+                            </p>
+
+                        </div>
+
+                        <a href="#">
+                            VER →
+                        </a>
+
+                    </div>
+
+                </article>
+
+
+
+                <!-- PROYECTO 03 -->
+
+                <article class="project" data-category="foto">
+
+                    <div class="project-image">
+
+                        <img src=""
+                            alt="Proyecto de fotografía">
+
+                        <span class="arrow">
+                            ↗
+                        </span>
+
+                    </div>
+
+
+                    <div class="project-info">
+
+                        <div>
+
+                            <span class="project-number">
+                                03
+                            </span>
+
+                            <strong>
+                                FOTOGRAFÍA
+                            </strong>
+
+                            <p>
+                                Producción y dirección
+                                fotográfica.
+                            </p>
+
+                        </div>
+
+                        <a href="#">
+                            VER →
+                        </a>
+
+                    </div>
+
+                </article>
+
+
+
+                <!-- PROYECTO 04 -->
+
+                <article class="project" data-category="video">
+
+                    <div class="project-image">
+
+                        <img src=""
+                            alt="Producción audiovisual">
+
+                        <span class="arrow">
+                            ↗
+                        </span>
+
+                    </div>
+
+
+                    <div class="project-info">
+
+                        <div>
+
+                            <span class="project-number">
+                                04
+                            </span>
+
+                            <strong>
+                                VIDEO CREATIVO
+                            </strong>
+
+                            <p>
+                                Dirección y producción
+                                audiovisual.
+                            </p>
+
+                        </div>
+
+                        <a href="#">
+                            VER →
+                        </a>
+
+                    </div>
+
+                </article>
+
+
+
+                <!-- PROYECTO 05 -->
+
+                <article class="project" data-category="web">
+
+                    <div class="project-image">
+
+                        <img src=""
+                            alt="Diseño web">
+
+                        <span class="arrow">
+                            ↗
+                        </span>
+
+                    </div>
+
+
+                    <div class="project-info">
+
+                        <div>
+
+                            <span class="project-number">
+                                05
+                            </span>
+
+                            <strong>
+                                DISEÑO WEB
+                            </strong>
+
+                            <p>
+                                Diseño de interfaces y
+                                experiencias digitales.
+                            </p>
+
+                        </div>
+
+                        <a href="#">
+                            VER →
+                        </a>
+
+                    </div>
+
+                </article>
+
+
+
+                <!-- PROYECTO 06 -->
+
+                <article class="project" data-category="diseno">
+
+                    <div class="project-image">
+
+                        <img src=""
+                            alt="Marketing digital">
+
+                        <span class="arrow">
+                            ↗
+                        </span>
+
+                    </div>
+
+
+                    <div class="project-info">
+
+                        <div>
+
+                            <span class="project-number">
+                                06
+                            </span>
+
+                            <strong>
+                                MARKETING DIGITAL
+                            </strong>
+
+                            <p>
+                                Contenido y estrategia para
+                                redes sociales.
+                            </p>
+
+                        </div>
+
+                        <a href="#">
+                            VER →
+                        </a>
+
+                    </div>
+
+                </article>
+
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =====================================
+             SOBRE MÍ
+        ====================================== -->
+
+        <section class="process" id="sobre-mi">
+
+            <div class="section-number">
+                02 /
+            </div>
+
+
+            <h2>
+                SOBRE <span>MÍ.</span>
+            </h2>
+
+
+            <div class="about-text">
+
+                <p>
+
+                    Soy un <strong>productor multimedia</strong>
+                    enfocado en el marketing digital y la
+                    dirección de videos creativos.
+
+                </p>
+
+                <p>
+
+                    Mi trabajo está dirigido a marcas personales
+                    y proyectos que buscan mejorar su visibilidad
+                    mediante contenido multimedia estratégico.
+
+                </p>
+
+            </div>
+
+
+            <div class="process-grid">
+
+                <div>
+
+                    <span>01</span>
+
+                    <h3>
+                        MISIÓN
+                    </h3>
+
+                    <p>
+
+                        Impulsar la visibilidad de marcas
+                        personales jóvenes mediante producción
+                        multimedia estratégica y marketing digital.
+
+                    </p>
+
+                </div>
+
+
+                <div>
+
+                    <span>02</span>
+
+                    <h3>
+                        VISIÓN
+                    </h3>
+
+                    <p>
+
+                        Ser un referente en dirección de video
+                        creativo y estrategias de marketing
+                        digital para una nueva generación.
+
+                    </p>
+
+                </div>
+
+
+                <div>
+
+                    <span>03</span>
+
+                    <h3>
+                        CREATIVIDAD
+                    </h3>
+
+                    <p>
+
+                        Crear contenido único, limpio,
+                        memorable y con una identidad visual
+                        reconocible.
+
+                    </p>
+
+                </div>
+
+
+                <div>
+
+                    <span>04</span>
+
+                    <h3>
+                        ESTILO
+                    </h3>
+
+                    <p>
+
+                        Diseño disruptivo, comunicación visual
+                        y conceptos de alto impacto.
+
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =====================================
+             PROCESO
+        ====================================== -->
+
+        <section class="process">
+
+            <div class="section-number">
+                03 /
+            </div>
+
+
+            <h2>
+                MI <span>PROCESO.</span>
+            </h2>
+
+
+            <div class="process-grid">
+
+
+                <div>
+
+                    <span>01</span>
+
+                    <h3>
+                        IDEA
+                    </h3>
+
+                    <p>
+                        Analizo el proyecto, el público
+                        y el objetivo de comunicación.
+                    </p>
+
+                </div>
+
+
+                <div>
+
+                    <span>02</span>
+
+                    <h3>
+                        CONCEPTO
+                    </h3>
+
+                    <p>
+                        Desarrollo el concepto visual,
+                        estilo y dirección creativa.
+                    </p>
+
+                </div>
+
+
+                <div>
+
+                    <span>03</span>
+
+                    <h3>
+                        PRODUCCIÓN
+                    </h3>
+
+                    <p>
+                        Produzco las piezas multimedia
+                        necesarias para el proyecto.
+                    </p>
+
+                </div>
+
+
+                <div>
+
+                    <span>04</span>
+
+                    <h3>
+                        RESULTADO
+                    </h3>
+
+                    <p>
+                        Entrego contenido preparado para
+                        conectar con la audiencia.
+                    </p>
+
+                </div>
+
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =====================================
+             CONTACTO
+        ====================================== -->
+
+        <section class="contact" id="contacto">
+
+            <div>
+
+                <div class="section-number">
+                    04 /
+                </div>
+
+
+                <h2>
+
+                    ¿TIENES UN<br>
+                    PROYECTO EN<br>
+                    <span>MENTE?</span>
+
+                </h2>
+
+            </div>
+
+
+            <a href="mailto:tuemail@gmail.com"
+                class="contact-button">
+
+                <span>
+                    HABLEMOS
+                </span>
+
+                <span>
+                    →
+                </span>
+
+            </a>
+
+        </section>
+
+
+
+        <!-- =====================================
+             FOOTER
+        ====================================== -->
+
+        <footer>
+
+            <div class="footer-logo">
+
+                <img src="/logo/jaime3.png" alt="logo" width="200px" height="auto">
+
+            </div>
+
+
+            <div class="socials">
+
+                <a href="#">
+                    INSTAGRAM
+                </a>
+
+                <a href="#">
+                    BEHANCE
+                </a>
+
+                <a href="#">
+                    FACEBOOK
+                </a>
+
+                <a href="mailto:tuemail@gmail.com">
+                    EMAIL
+                </a>
+
+            </div>
+
+
+            <p>
+                Tu impacto, mi obra maestra.
+            </p>
+
+        </footer>
+
+
+    </main>
+
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
